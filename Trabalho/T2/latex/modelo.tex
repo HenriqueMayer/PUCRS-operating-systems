@@ -1,0 +1,86 @@
+% Modelo do pandoc para gerar RELATORIO.tex a partir de ../RELATORIO.md.
+% O RELATORIO.md continua sendo a fonte do relatório; não edite o RELATORIO.tex à mão.
+%
+% Gerar e compilar, a partir da pasta Trabalho/T2:
+%   pandoc RELATORIO.md -f markdown-implicit_figures+autolink_bare_uris -t latex --shift-heading-level-by=-1 \
+%          --lua-filter latex/sem-travessao.lua --template latex/modelo.tex -o latex/RELATORIO.tex
+%   cd latex && pdflatex RELATORIO.tex && pdflatex RELATORIO.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[a4paper,top=1.5cm,bottom=1.7cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{etoolbox}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% Caracteres Unicode usados no texto que o inputenc não define.
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+
+% Imagens: caminho relativo ao RELATORIO.md e largura padrão.
+\graphicspath{{../}}
+\setkeys{Gin}{width=0.57\linewidth,keepaspectratio}
+\newcommand{\pandocbounded}[1]{\begin{center}#1\end{center}}
+
+% Texto justificado, sem recuo e sem divisão de palavras no fim da linha.
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\tolerance=3000
+\emergencystretch=3em
+\raggedbottom
+
+% Títulos sem numeração automática: os números já fazem parte dos títulos do modelo.
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt}{3pt}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{2pt}
+
+% Listas compactas.
+\setlist{leftmargin=1.5em,topsep=2pt,itemsep=2pt,parsep=0pt,partopsep=0pt}
+\setlist[itemize,2]{label=\(\circ\),leftmargin=1.3em,topsep=1pt,itemsep=1pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+
+% Tabelas em corpo menor. O contador "none" é exigido pelas tabelas do pandoc.
+\newcounter{none}
+\AtBeginEnvironment{longtable}{\footnotesize}
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{3pt}
+\setlength{\LTpost}{5pt}
+
+\hypersetup{pdftitle={$title$}, pdfauthor={Eduardo Matte Zanardo dos Santos, Henrique Ramos Mayer}}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[c]{0.35\linewidth}
+\includegraphics[width=3.4cm]{pucrs-wordmark.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.6\linewidth}\raggedleft\small
+Escola Politécnica\\
+Sistemas Operacionais, 2026/II\\
+Trabalho prático SimES
+\end{minipage}
+
+\vspace{5pt}\hrule\vspace{9pt}
+
+{\Large\bfseries $title$\par}
+$if(contato)$
+
+\vspace{2pt}
+{\small Contato: $contato$\par}
+$endif$
+
+\vspace{3pt}
+
+$body$
+
+\end{document}
